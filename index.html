@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness One – Anna Nagar West, Chennai | Premium Gym</title>
+  <meta name="description" content="Fitness One is Anna Nagar's premier gym with state-of-the-art equipment, certified personal trainers, and flexible memberships. Join today and transform your life." />
+  <meta property="og:title" content="Fitness One – Anna Nagar's Premier Gym" />
+  <meta property="og:description" content="State-of-the-art equipment, certified trainers, AC facility. Monthly plans from ₹4,499. Anna Nagar West, Chennai." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    body { overflow-x: hidden; font-family: 'Barlow', sans-serif; background: #0a0a0a; color: #e8e8e8; }
+
+    :root {
+      --neon: #c8f400;
+      --neon-dim: #9abf00;
+      --dark: #0a0a0a;
+      --dark2: #111111;
+      --dark3: #1a1a1a;
+      --dark4: #242424;
+      --text: #e8e8e8;
+      --text-muted: #888;
+      --white: #ffffff;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--neon); border-radius: 2px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,244,0,0.12);
+    }
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.6rem; font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--neon); }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--neon); }
+    .nav-cta {
+      background: var(--neon); color: var(--dark);
+      padding: 0.55rem 1.4rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      border: none; border-radius: 3px; cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      min-height: 44px; display: flex; align-items: center;
+    }
+    .nav-cta:hover { background: var(--neon-dim); transform: translateY(-1px); }
+
+    /* hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 8px; border: none; background: none;
+      min-width: 44px; min-height: 44px; justify-content: center; align-items: center;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--text); border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; position: fixed;
+      top: 70px; left: 0; right: 0;
+      background: var(--dark2);
+      border-bottom: 2px solid var(--neon);
+      padding: 1.5rem 5% 2rem;
+      z-index: 999; flex-direction: column; gap: 0;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.3rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text); text-decoration: none;
+      padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      min-height: 44px; display: flex; align-items: center;
+    }
+    .mobile-menu a:hover { color: var(--neon); }
+    .mobile-menu .mobile-cta {
+      margin-top: 1.2rem; background: var(--neon); color: var(--dark);
+      padding: 1rem; text-align: center; border-radius: 3px;
+      font-weight: 900; font-size: 1.1rem; border: none;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 120px 5% 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: url('https://picsum.photos/seed/fitness-one-hero/1600/900') center/cover no-repeat;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(100deg, rgba(10,10,10,0.96) 45%, rgba(10,10,10,0.65) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 1; max-width: 700px;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--neon);
+      border: 1px solid var(--neon); padding: 0.35rem 0.9rem;
+      border-radius: 2px; margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      font-weight: 900; line-height: 0.95;
+      text-transform: uppercase; color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em { color: var(--neon); font-style: normal; }
+    .hero-sub {
+      font-size: 1.1rem; line-height: 1.7; color: #bbb;
+      max-width: 520px; margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--neon); color: var(--dark);
+      padding: 1rem 2rem; border-radius: 3px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem; font-weight: 900;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      min-height: 52px; display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary:hover { background: var(--neon-dim); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: 1rem 2rem; border-radius: 3px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem; font-weight: 800;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; border: 2px solid rgba(255,255,255,0.3);
+      min-height: 52px; display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--neon); color: var(--neon); }
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      flex-wrap: wrap;
+    }
+    .stat-item { }
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.8rem; font-weight: 900; color: var(--neon);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ─── SECTIONS COMMON ─── */
+    section { scroll-margin-top: 70px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+    .section-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--neon);
+      margin-bottom: 0.7rem;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 900; text-transform: uppercase;
+      color: var(--white); line-height: 1.05;
+    }
+    .section-title em { color: var(--neon); font-style: normal; }
+
+    /* ─── SERVICES ─── */
+    #services { padding: 100px 0; background: var(--dark2); }
+    .services-header { margin-bottom: 4rem; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: rgba(200,244,0,0.08);
+    }
+    .service-card {
+      background: var(--dark3);
+      padding: 2.5rem 2rem;
+      transition: background 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--neon);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover { background: var(--dark4); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 6px;
+      background: rgba(200,244,0,0.1);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.4rem;
+      font-size: 1.4rem; color: var(--neon);
+    }
+    .service-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.3rem; font-weight: 800;
+      text-transform: uppercase; color: var(--white);
+      margin-bottom: 0.6rem; letter-spacing: 0.04em;
+    }
+    .service-desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ─── ABOUT ─── */
+    #about { padding: 100px 0; background: var(--dark); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .about-img-wrap { position: relative; }
+    .about-img {
+      width: 100%; aspect-ratio: 4/5;
+      object-fit: cover; border-radius: 4px;
+    }
+    .about-accent {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      width: 120px; height: 120px;
+      background: var(--neon);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      border-radius: 4px;
+    }
+    .about-accent-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.8rem; font-weight: 900;
+      color: var(--dark); line-height: 1;
+    }
+    .about-accent-label {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--dark); text-align: center;
+      padding: 0 0.5rem;
+    }
+    .about-text { }
+    .about-text .section-title { margin-bottom: 1.5rem; }
+    .about-text p {
+      font-size: 1rem; line-height: 1.8; color: #aaa;
+      margin-bottom: 1.2rem;
+    }
+    .about-perks {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.9rem; margin-top: 2rem;
+    }
+    .perk {
+      display: flex; align-items: center; gap: 0.65rem;
+      font-size: 0.92rem; font-weight: 600; color: var(--text);
+    }
+    .perk i { color: var(--neon); font-size: 0.9rem; }
+
+    /* ─── PRICING ─── */
+    #pricing { padding: 100px 0; background: var(--dark2); }
+    .pricing-header { margin-bottom: 4rem; text-align: center; }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .pricing-card {
+      background: var(--dark3); border-radius: 6px;
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: border-color 0.25s, transform 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .pricing-card.featured {
+      border-color: var(--neon);
+      background: linear-gradient(160deg, #1a1f00 0%, var(--dark3) 50%);
+    }
+    .pricing-card:not(.featured):hover {
+      border-color: rgba(200,244,0,0.4); transform: translateY(-4px);
+    }
+    .featured-badge {
+      position: absolute; top: 0; right: 0;
+      background: var(--neon); color: var(--dark);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem; font-weight: 900; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 0.4rem 1rem;
+      border-bottom-left-radius: 6px;
+    }
+    .plan-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--text-muted); margin-bottom: 1.2rem;
+    }
+    .plan-price {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 3.2rem; font-weight: 900; color: var(--white);
+      line-height: 1; margin-bottom: 0.4rem;
+    }
+    .plan-price span { font-size: 1.4rem; vertical-align: top; margin-top: 0.5rem; display: inline-block; }
+    .plan-period {
+      font-size: 0.85rem; color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+    .plan-features { list-style: none; margin-bottom: 2rem; }
+    .plan-features li {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.9rem; color: #bbb;
+      padding: 0.55rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .plan-features li:last-child { border-bottom: none; }
+    .plan-features i { color: var(--neon); font-size: 0.8rem; width: 16px; }
+    .plan-cta {
+      display: block; width: 100%; text-align: center;
+      padding: 0.9rem; border-radius: 3px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem; font-weight: 900; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none;
+      min-height: 48px; display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .pricing-card.featured .plan-cta {
+      background: var(--neon); color: var(--dark);
+    }
+    .pricing-card.featured .plan-cta:hover { background: var(--neon-dim); }
+    .pricing-card:not(.featured) .plan-cta {
+      background: transparent; color: var(--neon);
+      border: 1.5px solid var(--neon);
+    }
+    .pricing-card:not(.featured) .plan-cta:hover {
+      background: var(--neon); color: var(--dark);
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { padding: 100px 0; background: var(--dark); }
+    .testimonials-header { margin-bottom: 4rem; }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .testi-card {
+      background: var(--dark3); border-radius: 6px;
+      padding: 2rem 1.8rem;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: border-color 0.25s;
+    }
+    .testi-card:hover { border-color: rgba(200,244,0,0.25); }
+    .testi-stars {
+      display: flex; gap: 0.3rem; margin-bottom: 1.2rem;
+    }
+    .testi-stars i { color: var(--neon); font-size: 0.85rem; }
+    .testi-text {
+      font-size: 0.97rem; line-height: 1.75; color: #ccc;
+      margin-bottom: 1.5rem; font-style: italic;
+    }
+    .testi-author { display: flex; align-items: center; gap: 0.9rem; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--neon); display: flex; align-items: center;
+      justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem; font-weight: 900; color: var(--dark);
+      flex-shrink: 0;
+    }
+    .testi-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem; font-weight: 800; text-transform: uppercase;
+      color: var(--white); letter-spacing: 0.04em;
+    }
+    .testi-since { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.1rem; }
+
+    /* ─── GALLERY ─── */
+    #gallery { padding: 100px 0; background: var(--dark2); }
+    .gallery-header { margin-bottom: 3rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 8px;
+    }
+    .gallery-item { overflow: hidden; border-radius: 4px; }
+    .gallery-item:first-child {
+      grid-column: 1 / 3; grid-row: 1;
+    }
+    .gallery-item img {
+      width: 100%; height: 280px; object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .gallery-item:first-child img { height: 380px; }
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    /* ─── CONTACT ─── */
+    #contact { padding: 100px 0; background: var(--dark); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .contact-info .section-title { margin-bottom: 2rem; }
+    .contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .contact-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: rgba(200,244,0,0.1);
+      border: 1px solid rgba(200,244,0,0.2);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--neon); font-size: 1.1rem;
+    }
+    .contact-item-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+    .contact-item-value {
+      font-size: 1rem; color: var(--text); line-height: 1.5;
+    }
+    .contact-item-value a {
+      color: var(--neon); text-decoration: none;
+      font-weight: 600;
+    }
+    .contact-item-value a:hover { text-decoration: underline; }
+    .map-wrap {
+      border-radius: 6px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .map-wrap iframe { display: block; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #050505;
+      border-top: 1px solid rgba(200,244,0,0.12);
+      padding: 3rem 5%;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem; font-weight: 900;
+      text-transform: uppercase; color: var(--white);
+    }
+    .footer-logo span { color: var(--neon); }
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+    .footer-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--neon); }
+    .footer-copy { font-size: 0.8rem; color: #555; }
+
+    /* ─── SMOOTH SCROLL ─── */
+    html { scroll-behavior: smooth; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 3rem; }
+    }
+
+    @media (max-width: 768px) {
+      nav .nav-links, nav .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-accent { display: none; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:first-child { grid-column: 1 / 3; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-column: 1; }
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-outline { justify-content: center; }
+      .about-perks { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">Fitness<span>One</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:+919790512999" class="nav-cta" aria-label="Call Fitness One">
+      <i class="fa fa-phone"></i>&nbsp; Call Now
+    </a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#pricing" class="mobile-link">Pricing</a>
+    <a href="#testimonials" class="mobile-link">Reviews</a>
+    <a href="#gallery" class="mobile-link">Gallery</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+    <a href="tel:+919790512999" class="mobile-cta" aria-label="Call Fitness One now">
+      <i class="fa fa-phone"></i> &nbsp;+91 97905 12999
+    </a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg" role="img" aria-label="Gym interior with equipment"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Anna Nagar West · Chennai</div>
+      <h1 class="hero-title">
+        Build The<br/><em>Body You</em><br/>Deserve
+      </h1>
+      <p class="hero-sub">
+        Anna Nagar's premier fitness destination. State-of-the-art equipment,
+        certified personal trainers, and a community that pushes you to your best every day.
+      </p>
+      <div class="hero-actions">
+        <a href="tel:+919790512999" class="btn-primary" aria-label="Call us to join">
+          <i class="fa fa-phone"></i> &nbsp;Call to Join
+        </a>
+        <a href="#services" class="btn-outline" aria-label="Explore our services">
+          Explore Services
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">4.5<i class="fa fa-star" style="font-size:1.6rem;margin-left:4px;"></i></div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">412+</div>
+          <div class="stat-label">Happy Members</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Years Strong</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Days a Week</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="services-header">
+        <div class="section-tag">What We Offer</div>
+        <h2 class="section-title">World-Class<br/><em>Facilities</em></h2>
+      </div>
+      <div class="services-grid" role="list">
+        <div class="service-card" role="listitem">
+          <div class="service-icon" aria-hidden="true"><i class="fa fa-dumbbell"></i></div>
+          <div class="service-name">Strength Training</div>
+          <p class="service-desc">Free weights, barbells, dumbbells up to 50kg, and full power rack setup for all levels — beginners to competitive athletes.</p>
+        </div>
+        <div class="service-card" role="listitem">
+          <div class="service-icon" aria-hidden="true"><i class="fa fa-heartbeat"></i></div>
+          <div class="service-name">Cardio Zone</div>
+          <p class="service-desc">Treadmills, ellipticals, stationary bikes, and rowing machines. Track your heart rate and burn calories efficiently.</p>
+        </div>
+        <div class="service-card" role="listitem">
+          <div class="service-icon" aria-hidden="true"><i class="fa fa-user"></i></div>
+          <div class="service-name">Personal Training</div>
+          <p class="service-desc">Certified trainers who design your program, track your progress, and keep you motivated. No guesswork — just results.</p>
+        </div>
+        <div class="service-card" role="listitem">
+          <div class="service-icon" aria-hidden="true"><i class="fa fa-fire"></i></div>
+          <div class="service-name">Group Fitness</div>
+          <p class="service-desc">High-energy group classes including Zumba, aerobics, and circuit training. Train hard together, achieve more together.</p>
+        </div>
+        <div class="service-card" role="listitem">
+          <div class="service-icon" aria-hidden="true"><i class="fa fa-apple-alt"></i></div>
+          <div class="service-name">Diet & Nutrition</div>
+          <p class="service-desc">Expert nutritional guidance tailored to your fitness goals — whether it's weight loss, muscle gain, or overall wellness.</p>
+        </div>
+        <div class="service-card" role="listitem">
+          <div class="service-icon" aria-hidden="true"><i class="fa fa-snowflake"></i></div>
+          <div class="service-name">AC Facility</div>
+          <p class="service-desc">Train in a fully air-conditioned environment with music system, clean locker rooms, changing areas, and mobile charging points.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-img-wrap">
+          <img
+            src="https://picsum.photos/seed/fitness-one-about/600/750"
+            alt="Inside Fitness One gym — weights and training area"
+            class="about-img"
+          />
+          <div class="about-accent">
+            <div class="about-accent-num">10+</div>
+            <div class="about-accent-label">Years of Excellence</div>
+          </div>
+        </div>
+        <div class="about-text">
+          <div class="section-tag">Our Story</div>
+          <h2 class="section-title">Anna Nagar's<br/><em>Fitness Home</em></h2>
+          <p>
+            Fitness One was built with one mission: to give the people of Anna Nagar a serious, professional gym without the commute to the city. Located above Pazhamudir Nilayam on School Road, we've been the go-to fitness destination for the neighbourhood for over a decade.
+          </p>
+          <p>
+            We believe fitness is for everyone — from the first-timer stepping onto the gym floor for the first time to the seasoned athlete chasing their personal best. Our certified trainers don't just supervise; they monitor your progress, adjust your program, and celebrate every milestone with you.
+          </p>
+          <p>
+            Clean facilities, top equipment, a welcoming community, and coaches who actually care — that's the Fitness One promise.
+          </p>
+          <div class="about-perks">
+            <div class="perk"><i class="fa fa-check-circle"></i> Certified Trainers</div>
+            <div class="perk"><i class="fa fa-check-circle"></i> AC &amp; Clean Facility</div>
+            <div class="perk"><i class="fa fa-check-circle"></i> Locker &amp; Changing Room</div>
+            <div class="perk"><i class="fa fa-check-circle"></i> Music System</div>
+            <div class="perk"><i class="fa fa-check-circle"></i> Medical Kit On-Site</div>
+            <div class="perk"><i class="fa fa-check-circle"></i> Parking Available</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="section-inner">
+      <div class="pricing-header">
+        <div class="section-tag">Membership Plans</div>
+        <h2 class="section-title">Invest In<br/><em>Your Health</em></h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="plan-name">Monthly</div>
+          <div class="plan-price"><span>₹</span>4,499</div>
+          <div class="plan-period">per month</div>
+          <ul class="plan-features">
+            <li><i class="fa fa-check"></i> Full gym access</li>
+            <li><i class="fa fa-check"></i> Cardio &amp; weights</li>
+            <li><i class="fa fa-check"></i> Locker room</li>
+            <li><i class="fa fa-check"></i> Trainer supervision</li>
+          </ul>
+          <a href="tel:+919790512999" class="plan-cta" aria-label="Call to get monthly membership">Join Monthly</a>
+        </div>
+        <div class="pricing-card featured">
+          <div class="featured-badge">Most Popular</div>
+          <div class="plan-name">Quarterly</div>
+          <div class="plan-price"><span>₹</span>7,999</div>
+          <div class="plan-period">per 3 months · save ₹5,498</div>
+          <ul class="plan-features">
+            <li><i class="fa fa-check"></i> Full gym access</li>
+            <li><i class="fa fa-check"></i> Cardio &amp; weights</li>
+            <li><i class="fa fa-check"></i> Locker room</li>
+            <li><i class="fa fa-check"></i> Personal trainer check-ins</li>
+            <li><i class="fa fa-check"></i> Diet consultation</li>
+          </ul>
+          <a href="tel:+919790512999" class="plan-cta" aria-label="Call to get quarterly membership">Join Quarterly</a>
+        </div>
+        <div class="pricing-card">
+          <div class="plan-name">Annual</div>
+          <div class="plan-price"><span>₹</span>15,999</div>
+          <div class="plan-period">per year · best value</div>
+          <ul class="plan-features">
+            <li><i class="fa fa-check"></i> Full gym access</li>
+            <li><i class="fa fa-check"></i> All group classes</li>
+            <li><i class="fa fa-check"></i> Personal trainer program</li>
+            <li><i class="fa fa-check"></i> Diet &amp; nutrition plan</li>
+            <li><i class="fa fa-check"></i> Priority support</li>
+          </ul>
+          <a href="tel:+919790512999" class="plan-cta" aria-label="Call to get annual membership">Join Annual</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-inner">
+      <div class="testimonials-header">
+        <div class="section-tag">Member Reviews</div>
+        <h2 class="section-title">What Our<br/><em>Members Say</em></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <div class="testi-stars" aria-label="5 out of 5 stars">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+          </div>
+          <p class="testi-text">"Well equipped with trained resources. My personal trainer keeps track of my progress and constantly motivates me to push past my limits. Best gym in Anna Nagar without a doubt."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" aria-hidden="true">RK</div>
+            <div>
+              <div class="testi-name">Ramesh K.</div>
+              <div class="testi-since">Member since 2022</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars" aria-label="5 out of 5 stars">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+          </div>
+          <p class="testi-text">"The trainers here are incredibly knowledgeable and patient. I lost 12 kg in 4 months with their personalized diet and workout plan. The AC facility makes it perfect for Chennai summers!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar" aria-hidden="true">PM</div>
+            <div>
+              <div class="testi-name">Priya M.</div>
+              <div class="testi-since">Member since 2023</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars" aria-label="4 out of 5 stars">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-alt"></i>
+          </div>
+          <p class="testi-text">"Great gym with all the equipment you need. Clean, spacious, and the trainers are always available to help. The quarterly plan is great value for money. Highly recommend!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar" aria-hidden="true">AS</div>
+            <div>
+              <div class="testi-name">Arun S.</div>
+              <div class="testi-since">Member since 2021</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="section-inner">
+      <div class="gallery-header">
+        <div class="section-tag">Inside Fitness One</div>
+        <h2 class="section-title">Our <em>Space</em></h2>
+      </div>
+      <div class="gallery-grid" role="list">
+        <div class="gallery-item" role="listitem">
+          <img src="https://picsum.photos/seed/fitness-one-1/900/600" alt="Main gym floor with weights and equipment" loading="lazy" />
+        </div>
+        <div class="gallery-item" role="listitem">
+          <img src="https://picsum.photos/seed/fitness-one-2/600/600" alt="Cardio section with treadmills" loading="lazy" />
+        </div>
+        <div class="gallery-item" role="listitem">
+          <img src="https://picsum.photos/seed/fitness-one-3/600/600" alt="Personal training session in progress" loading="lazy" />
+        </div>
+        <div class="gallery-item" role="listitem">
+          <img src="https://picsum.photos/seed/fitness-one-4/600/600" alt="Free weights and dumbbell rack" loading="lazy" />
+        </div>
+        <div class="gallery-item" role="listitem">
+          <img src="https://picsum.photos/seed/fitness-one-5/600/600" alt="Group fitness class" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="section-tag">Find Us</div>
+          <h2 class="section-title">Get In<br/><em>Touch</em></h2>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true"><i class="fa fa-phone"></i></div>
+              <div>
+                <div class="contact-item-label">Phone</div>
+                <div class="contact-item-value">
+                  <a href="tel:+919790512999" aria-label="Call Fitness One">+91 97905 12999</a>
+                </div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true"><i class="fa fa-map-marker-alt"></i></div>
+              <div>
+                <div class="contact-item-label">Address</div>
+                <div class="contact-item-value">
+                  670, Sarovar Building, 2nd &amp; 3rd Floor,<br/>
+                  School Road, Near SBOA School,<br/>
+                  Anna Nagar West, Chennai – 600102
+                </div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true"><i class="fa fa-clock"></i></div>
+              <div>
+                <div class="contact-item-label">Opening Hours</div>
+                <div class="contact-item-value">
+                  Mon – Sat &nbsp;5:30 AM – 9:00 PM<br/>
+                  Sunday &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7:00 AM – 1:00 PM
+                </div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true"><i class="fa fa-star"></i></div>
+              <div>
+                <div class="contact-item-label">Rating</div>
+                <div class="contact-item-value">4.5 / 5 &nbsp;·&nbsp; 412+ Reviews</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="map-wrap">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.267!2d80.2069!3d13.0874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sAnna+Nagar+West+Chennai!5e0!3m2!1sen!2sin!4v1"
+              width="100%" height="400"
+              style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Fitness One location on Google Maps"
+              aria-label="Google Maps showing Fitness One location in Anna Nagar West, Chennai">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Fitness<span>One</span></div>
+      <ul class="footer-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="tel:+919790512999" aria-label="Call Fitness One">+91 97905 12999</a></li>
+      </ul>
+      <div class="footer-copy">© 2026 Fitness One, Anna Nagar West, Chennai</div>
+    </div>
+  </footer>
+
+  <script>
+    // Hamburger toggle
+    const btn = document.getElementById('hamburgerBtn');
+    const menu = document.getElementById('mobileMenu');
+    btn.addEventListener('click', () => {
+      const open = btn.classList.toggle('open');
+      menu.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open);
+    });
+    // Close on mobile link click
+    document.querySelectorAll('.mobile-link, .mobile-cta').forEach(link => {
+      link.addEventListener('click', () => {
+        btn.classList.remove('open');
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', false);
+      });
+    });
+    // Nav highlight on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => {
+            a.style.color = a.getAttribute('href') === '#' + entry.target.id
+              ? 'var(--neon)' : '';
+          });
+        }
+      });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
